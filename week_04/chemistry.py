@@ -1,9 +1,14 @@
 """
 Author: Augustine Okpe Oche
-Program:
+Program: Mola Mass Calculator
+Creativity: print a friendly summary of the mole calculation.
 """
 
 from formula import parse_formula
+
+SYMBOL_INDEX = 0
+QUANTITY_INDEX = 1
+ATOMIC_MASS_INDEX = 1
 
 
 def make_periodic_table():
@@ -117,35 +122,38 @@ def compute_molar_mass(symbol_quantity_list, periodic_table_dict):
             (from the symbol_quantity_list) and add that to the total mass.
     Return the total mass.
     """
+    total_mass = 0
+
+    for element in symbol_quantity_list:
+        symbol = element[SYMBOL_INDEX]
+        quantity = element[QUANTITY_INDEX]
+        atomic_mass = periodic_table_dict[symbol][ATOMIC_MASS_INDEX]
+        total_mass += atomic_mass * quantity
+
+    return total_mass
 
 
 def main():
-    # call the make_periodic_table function
+    # Call make_periodic_table and store the returned dictionary.
     table = make_periodic_table()
-    print(f"{table}")
 
-    # Asks the user for a chemical formula.
+    # Ask the user for a chemical formula.
+    formula = input("Enter a chemical formula: ")
 
+    # Ask the user for the sample size in grams.
+    sample_mass = float(input("Enter the sample mass in grams: "))
 
-    # Asks the user for the sample size in grams.
+    # Parse the formula into element symbols and quantities.
+    symbol_quantity_list = parse_formula(formula, table)
 
+    # Calculate and display the molar mass.
+    molar_mass = compute_molar_mass(symbol_quantity_list, table)
+    print(f"Molar mass: {molar_mass} g/mol")
 
-    # Call make_periodic_table function and store returned dictionary in variable.
-
-
-    # Call parse_formula (from provided library) to get a list of elements in formula. (store in a variable).
-
-
-    # Call compute_molar_mass to calculate the molar mass. Pass in the periodic table dictionary and element list returned from the previous functions.
-
-
-    # Display the molar mass.
-
-
-    # Calculate Number of moles in the sample.
-
-    
-    # Display the Number of moles.
+    # Calculate and display the number of moles in the sample.
+    number_of_moles = sample_mass / molar_mass
+    print(f"Number of moles: {number_of_moles:.5f} mol")
+    print(f"Summary: {sample_mass:g} g of {formula} = {number_of_moles:.5f} mol.")
 
 
 if __name__ == "__main__":
