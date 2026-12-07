@@ -1,11 +1,12 @@
 """
 Author: Augustine Okpe Oche
 Program: Mola Mass Calculator
-Creativity: print a friendly summary of the mole calculation.
+Creativity: show each element's molar-mass contribution and a friendly summary.
 """
 
 from formula import parse_formula
 
+ELEMENT_NAME_INDEX = 0
 SYMBOL_INDEX = 0
 QUANTITY_INDEX = 1
 ATOMIC_MASS_INDEX = 1
@@ -145,6 +146,19 @@ def main():
 
     # Parse the formula into element symbols and quantities.
     symbol_quantity_list = parse_formula(formula, table)
+
+    # Show each element's contribution to the molar mass.
+    print("Molar mass breakdown:")
+    for element in symbol_quantity_list:
+        symbol = element[SYMBOL_INDEX]
+        quantity = element[QUANTITY_INDEX]
+        name = table[symbol][ELEMENT_NAME_INDEX]
+        atomic_mass = table[symbol][ATOMIC_MASS_INDEX]
+        contribution = atomic_mass * quantity
+        print(
+            f"{name} ({symbol}): {quantity} x {atomic_mass:.5f} "
+            f"= {contribution:.5f} g/mol"
+        )
 
     # Calculate and display the molar mass.
     molar_mass = compute_molar_mass(symbol_quantity_list, table)
