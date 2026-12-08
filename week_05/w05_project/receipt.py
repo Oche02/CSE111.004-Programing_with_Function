@@ -47,7 +47,7 @@ def main():
     products_dict = read_dictionary("products.csv", 0)
 
     # Display the dictionary
-    print("Products:")
+    print("AVALAIBLE PRODUCTS:")
     for key, value in products_dict.items():
         print(f"Product ID: {key}, Product Info: {value}")
 
@@ -57,7 +57,7 @@ def main():
     # Uses a loop to read and processes each row from the request.csv file. Within the body of the loop, your program must do the following for each row:
     # Use the requested product number to find the corresponding item in the products_dict.
     # Print the product name, requested quantity, and product price.
-    print("\nRequested Products:")
+    print("\nREQUESTED PRODUCTS:")
     for product_id, request_info in request_dict.items():
         product_name = products_dict[product_id][1]
         requested_quantity = int(request_info[1])
