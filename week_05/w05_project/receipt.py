@@ -5,7 +5,7 @@ date:     06/12/2026
 """
 
 import csv
-from pathlib import Path
+
 
 def read_dictionary(filename, key_column_index):
     """Read a CSV file into a dictionary keyed by one of its columns.
@@ -36,12 +36,36 @@ def read_dictionary(filename, key_column_index):
 
     return dictionary
 
+
 def main():
     # Print a store name (you choose the name) at the top of the receipt.
-    attachment = "=" * 50
+    attachment = "=" * 45
+
     print(f"\n{attachment} Welcome to Malaga Store! {attachment}\n")
 
-    #
+    # Call the read_dictionary function, store the returned dictionary in the variable products_dict.
+    products_dict = read_dictionary("products.csv", 0)
+
+    # Display the dictionary
+    print("Products:")
+    for key, value in products_dict.items():
+        print(f"Product ID: {key}, Product Info: {value}")
+
+    # Open the request.csv file for reading.
+    request_dict = read_dictionary("request.csv", 0)
+
+    # Uses a loop to read and processes each row from the request.csv file. Within the body of the loop, your program must do the following for each row:
+    # Use the requested product number to find the corresponding item in the products_dict.
+    # Print the product name, requested quantity, and product price.
+    print("\nRequested Products:")
+    for product_id, request_info in request_dict.items():
+        product_name = products_dict[product_id][1]
+        requested_quantity = int(request_info[1])
+        product_price = float(products_dict[product_id][2])
+        print(
+            f"Product Name: {product_name}, Requested Quantity: {requested_quantity}, Product Price: ${product_price:.2f}"
+        )
+
     # Print the list of ordered items. Include the item name, quantity ordered and price per item.
     # Sum and print the number of ordered items.
     # Sum and print the subtotal due.
@@ -50,6 +74,7 @@ def main():
     # Print a thank you message.
     # Get the current date and time from your computer’s operating system and print the current date and time.
     # Include a try block and except blocks to handle FileNotFoundError, PermissionError, and KeyError.
+
 
 if __name__ == "__main__":
     main()
