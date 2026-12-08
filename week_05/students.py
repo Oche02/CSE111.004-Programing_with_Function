@@ -1,40 +1,40 @@
-"""
-program:Student Information Lookup
-This program reads the contents of a CSV file named students.csv into a compound dictionary.
-author: Augustine Okpe Oche
+"""Look up, list, and randomly select student records from students.csv.
+
+Each dictionary key is a student ID, and each value is that student's CSV row.
 """
 
+# csv reads the comma-separated student data.
+# random selects a student for the random-student menu option.
+# Path locates students.csv beside this Python file.
 import csv
+import random
 from pathlib import Path
 
 
 def read_dictionary(filename, key_column_index):
-    """Read the contents of a text file into a compound
-    dictionary and return the dictionary.
+    """Read a CSV file into a dictionary keyed by one of its columns.
 
     Parameters
-        filename: the name of the text file to read
-        key_column_index: the index of the column
-            to use as the keys in the dictionary
-    Return: a compound dictionary that contains
-        the contents of the text file.
+        filename: path to the CSV file to read
+        key_column_index: which column to use for dictionary keys
+    Returns: a dictionary whose values are complete CSV rows
     """
-    # Create an empty dictionary that will store
-    # the contents of the text file.
+    # Store each CSV row under its selected key (the student ID).
     dictionary = {}
 
-    # Open the text file for reading and store a reference
-    # to the opened file in a variable named text_file.
+    # utf-8-sig also handles a possible byte-order mark at the start of the CSV.
     with open(filename, "rt", newline="", encoding="utf-8-sig") as csv_file:
         reader = csv.reader(csv_file)
 
-        # Skip the header row; it is column names, not a student.
+        # The first row contains column labels, not student data.
         next(reader, None)
 
         for items in reader:
+            # Ignore blank lines so they are not treated as student records.
             if not items:
                 continue
 
+            # Use the requested column as the dictionary key.
             key = items[key_column_index]
             dictionary[key] = items
 
@@ -42,38 +42,72 @@ def read_dictionary(filename, key_column_index):
 
 
 def main():
-    # Read the contents of a text file named
-    # provinces.txt into a compound dictionary.
+    """Load student data and run the interactive menu until the user quits."""
+    # Find the CSV beside this script so the program works from any folder.
     students_file = Path(__file__).with_name("students.csv")
     student_info = read_dictionary(students_file, 0)
 
+    # Repeat the menu after each action; only the q option exits this loop.
     while True:
-        student_id_input = input(
-            "Enter a student ID(xx_xxxx_xxx), or q to quit: "
-        ).strip()
+        print("\nStudent Information Menu")
+        print("1. Search by student ID")
+        print("2. List all students")
+        print("3. Pick a random student")
+        print("4. Search by name")
+        print("q. Quit")
+        choice = input("Choose an option: ").strip().lower().lstrip("\ufeff")
 
-        if student_id_input.lower() == "q":
+        if choice == "q":
+            # Leave the menu loop when the user explicitly chooses to quit.
             print("Goodbye!")
             break
+        elif choice == "1":
+            student_id_input = input("Enter a student ID(xx_xxxx_xxx): ").strip()
+            # Accept IDs entered with spaces or hyphens as separators.
+            student_id_input = student_id_input.replace("-", "").replace(" ", "")
+            student_id_input = student_id_input.lstrip("\ufeff")
 
-        # Remove any dashes or spaces from the input.
-        student_id_input = student_id_input.replace("-", "").replace(" ", "")
-        student_id_input = student_id_input.lstrip("\ufeff")
+            # Validate the ID length before checking whether it exists.
+            if len(student_id_input) < 9:
+                print("Invalid ID Number: too few digits")
+            elif len(student_id_input) > 9:
+                print("Invalid ID Number: too many digits")
+            elif student_id_input in student_info:
+                student = student_info[student_id_input]
+                print(f"Name: {student[1]}")
+            else:
+                print("No such student.")
+        elif choice == "2":
+            # Print every student ID and name from the dictionary.
+            for student_id, student in student_info.items():
+                print(f"{student_id}: {student[1]}")
+        elif choice == "3":
+            # random.choice needs a sequence, so convert the rows to a list.
+            student = random.choice(list(student_info.values()))
+            print(f"Random student: {student[1]} (ID: {student[0]})")
+        elif choice == "4":
+            name_query = input("Enter all or part of a name: ").strip()
+            # Avoid an empty search, which would otherwise match every name.
+            if not name_query:
+                print("Please enter a name to search.")
+                continue
 
-        if len(student_id_input) < 9:
-            print("Invalid ID Number: too few digits")
-            continue
-
-        if len(student_id_input) > 9:
-            print("Invalid ID Number: too many digits")
-            continue
-
-        if student_id_input in student_info:
-            student = student_info[student_id_input]
-            print(f"Name: {student[1]}")
+            # casefold makes the partial-name search ignore letter casing.
+            matches = [
+                student for student in student_info.values()
+                if name_query.casefold() in student[1].casefold()
+            ]
+            if matches:
+                # Show every match in case multiple students share the text.
+                for student in matches:
+                    print(f"{student[1]} (ID: {student[0]})")
+            else:
+                print(f"No students found matching '{name_query}'.")
         else:
-            print("No such student.")
+            # Invalid choices return to the menu instead of ending the program.
+            print("Invalid option. Choose 1, 2, 3, 4, or q.")
 
 
+# Run main only when this file is executed directly, not when it is imported.
 if __name__ == "__main__":
     main()
