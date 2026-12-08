@@ -1,7 +1,8 @@
 """
-purpose:  Read a CSV file into a dictionary keyed by one of its columns.
-author:   Augustine Okpe Oche
-date:     06/12/2026
+Purpose:  Read a CSV file into a dictionary keyed by one of its columns.
+Author:   Augustine Okpe Oche
+Date:     06/12/2026
+Enhancement: I wrote read_rows() function to read all non-empty data rows from a CSV file, preserving duplicates.
 """
 
 import csv
@@ -52,10 +53,9 @@ def main():
             product_name = products_dict[product_id][1]
             requested_quantity = int(request_info[1])
             product_price = float(products_dict[product_id][2])
-            print(
-                f"Product Name: {product_name}, Requested Quantity: {requested_quantity}, Product Price: ${product_price:.2f}"
-            )
+            print(f"Product Name: {product_name}, Requested Quantity: {requested_quantity}, Product Price: ${product_price:.2f}")
 
+        # Calculate and print the total number of ordered items, subtotal due, sales tax amount, and total amount due.
         total_items = sum(int(request_info[1]) for request_info in request_rows)
         print(f"\nTotal number of ordered items: {total_items}\n")
 
@@ -75,12 +75,13 @@ def main():
         current_date_time = datetime.datetime.now()
         print(f"Current date and time: {current_date_time}\n")
 
+    # Handle exceptions for file not found, permission errors, and missing product IDs.
     except FileNotFoundError as error:
         print(f"Error: Required file not found: {error.filename}")
 
     except PermissionError as error:
         print(f"Error: Permission denied while opening a file: {error.filename}")
-        
+
     except KeyError as error:
         print(f"Error: Product ID {error.args[0]} was not found in products.csv.")
 
