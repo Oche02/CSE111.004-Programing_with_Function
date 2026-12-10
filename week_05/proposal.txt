@@ -1,22 +1,15 @@
-CSE 111 Proposal for a Student Chosen Program
-
-    (This is a proposal. All proposals are written with our best
-    knowledge at the beginning of a project. As we progress from the
-    beginning to the end of a project, we gain more knowledge, and we
-    change some of our proposed ideas. This is part of completing any
-    project and is fine.  However, we still must write a proposal so
-    that our teachers or supervisors know what we intend to do. Please
-    answer each of the following questions to the best of your
-    knowledge.)
+Goal Reloaded – Python Program Proposal
 
 1. What is the title of your program?
 
 Answer:
-The Title of my program is called: Goal Reloaded-Personal and professional Goal Management System.
+
+The title of my program is **Goal Reloaded – Personal Goal Management System.
 
 2. What real-world problem will your program address or help to solve?
 
 Answer:
+
 My program will help people set, organize, and achieve their personal and professional goals without struggling to manage their activities, maintain consistency, or measure their progress.
 
 Many people set goals but find it difficult to break them into smaller tasks, manage deadlines, monitor their achievements, and stay committed until they accomplish them.
@@ -26,95 +19,92 @@ Goal Reloaded will provide a simple and organized solution that allows users to 
 3. What will you learn from developing this program?
 
 Answer:
-Basically, by developing this program, I will improve my Python programming skills and problem-solving skills. I will learn how to design and develop a practical application that solves a real-world problem.
+
+By developing this program, I will improve my Python programming and problem-solving skills. I will learn how to design and develop a practical application that solves a real-world problem.
 
 Specifically, I will learn how to:
 
 - Organize a significant Python program using functions and modules.
-
 - Work with Python data structures such as lists and dictionaries to manage goals and tasks.
-
 - Use loops and conditional statements to control program operations.
-
 - Accept and validate user input.
-
 - Work with dates and deadlines using Python's datetime module.
-
 - Read and write files to save and retrieve users' information.
-
 - Use JSON to store goal and task information.
-
 - Calculate goal completion percentages and generate progress reports.
-
 - Handle errors and unexpected user input.
-
 - Write and run test functions to verify that my program works correctly.
 
-In conclusion: I will gain practical experience in software development by building a functional application that demonstrates my ability to apply Python programming concepts to solve a real-world problem.
+Ultimately, I will gain practical experience in software development by building a functional application that demonstrates my ability to apply Python programming concepts to solve a real-world problem.
 
 4. What Python modules will your program use?
 
 Answer:
-My program will use the following Python modules below:
 
-- datetime: To manage goal deadlines, track dates, and identify upcoming or overdue goals.
+My program will use the following Python modules:
 
-- json: To save users' goals and tasks in a JSON file and retrieve them when the program runs again.
-
-- os: To manage file paths and check whether the data storage file exists.
-
-- pytest: To write and run automated tests that verify the correctness of my program's functions.
-
-- Python's built-in functions and features, including lists, dictionaries, file handling etc.
-
-5. List the names of functions you will need?
-
-Answer:
-datetime: To manage goal deadlines, track dates, and identify upcoming or overdue goals.
-
-json: To save users' goals and tasks in a JSON file and retrieve them when the program runs again.
-
-os: To manage file paths and check whether the data storage file exists.
-
-pytest: To write and run automated tests that verify the correctness of my program's functions.
+1. datetime: To manage goal deadlines, track dates, and identify upcoming or overdue goals.
+2. json: To save users' goals and tasks in a JSON file and retrieve them when the program runs again.
+3. os: To manage file paths and check whether the data storage file exists.
+4. pytest: To write and run automated tests that verify the correctness of my program's functions.
 
 I will also use Python's built-in functions and features, including json, datetime, lists, dictionaries, and file handling.
 
 5. List the names of functions you will need.
 
 Answer:
+
+I plan to create the following functions to organize my program and make the code reusable:
+
+A. Goal management functions
 1. create_goal() – Creates and returns a new goal.
 2. validate_goal() – Checks whether the information provided for a goal is valid.
 3. view_goals() – Displays all saved goals.
 4. find_goal() – Searches for and returns a particular goal.
 5. delete_goal() – Removes a selected goal.
+
+B. Task management functions
 6. add_task() – Adds a new task to an existing goal.
-7. get_goal_tasks() – Returns all tasks belonging to a particular goal.
-8. calculate_progress() – Calculates the percentage of completed tasks in a goal.
-9. count_completed_tasks() – Counts the number of completed tasks.
-10. check_deadlines() – Identifies goals that are approaching or have passed their deadlines.
-11. generate_report() – Generates a summary of goal achievements and progress.
-12. save_goals() – Saves goals and tasks to a JSON file.
-13. load_goals() – Retrieves previously saved goals and tasks.
-14. generate_goal_id() – Generates a unique identifier for each goal.
-15. display_welcome() – Displays the application's welcome message.
-16. display_menu() – Displays the available application options.
-17. get_user_choice() – Receives and validates the user's menu selection.
-18. main() – Controls and coordinates the entire application.
+7. update_task_status() – Updates a task's completion status.
+8. get_goal_tasks() – Returns all tasks belonging to a particular goal.
+
+C. Progress tracking functions
+9. calculate_progress() – Calculates the percentage of completed tasks in a goal.
+10. count_completed_tasks() – Counts the number of completed tasks.
+11. check_deadlines() – Identifies goals that are approaching or have passed their deadlines.
+12. generate_report() – Generates a summary of goal achievements and progress.
+
+D. Data management functions
+13. save_goals() – Saves goals and tasks to a JSON file.
+14. load_goals() – Retrieves previously saved goals and tasks.
+15. generate_goal_id() – Generates a unique identifier for each goal.
+
+E. Application control functions
+16. display_welcome() – Displays the application's welcome message.
+17. display_menu() – Displays the available application options.
+18. get_user_choice() – Receives and validates the user's menu selection.
+19. main() – Controls and coordinates the entire application.
+
+Most of my functions will accept parameters and return results instead of directly requesting user input or printing information. This will make the functions reusable, easier to maintain, and easier to test.
 
 6. List the names of the test functions you will write.
 
 Answer:
+
+I plan to write the following test functions to verify that the different parts of my program work correctly:
+
 1. test_create_goal() – Tests whether a new goal is created correctly.
 2. test_validate_goal() – Tests whether valid and invalid goal information is handled correctly.
 3. test_find_goal() – Tests whether an existing goal can be found.
 4. test_delete_goal() – Tests whether a selected goal can be deleted.
 5. test_add_task() – Tests whether a task can be added to an existing goal.
 6. test_update_task_status() – Tests whether a task's status can be updated correctly.
-7.test_get_goal_tasks() – Tests whether the correct tasks are returned for a goal.
+7. test_get_goal_tasks() – Tests whether the correct tasks are returned for a goal.
 8. test_calculate_progress() – Tests whether goal completion percentages are calculated accurately.
 9. test_count_completed_tasks() – Tests whether completed tasks are counted correctly.
 10. test_check_deadlines() – Tests whether upcoming and overdue goals are identified correctly.
 11. test_save_goals() – Tests whether goal information is saved correctly.
 12. test_load_goals() – Tests whether saved goal information can be retrieved correctly.
 13. test_generate_goal_id() – Tests whether unique goal identifiers are generated.
+
+I will use these tests to identify errors, verify expected results, and ensure that the application performs its intended functions reliably.
