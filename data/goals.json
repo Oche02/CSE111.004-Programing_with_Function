@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "title": "learn python",
+        "description": "uderstand all the basics",
+        "category": "3 month",
+        "priority": "High",
+        "deadline": "2027-03-10",
+        "tasks": [
+            {
+                "id": 1,
+                "title": "practice reusable functions after one month of practice",
+                "completed": false
+            }
+        ]
+    }
+]
